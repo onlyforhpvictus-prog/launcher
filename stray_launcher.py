@@ -96,6 +96,13 @@ LastConfirmedWindowMode=0
 FrameRateLimit=60.000000
 AudioQualityLevel=0
 LastConfirmedAudioQualityLevel=0
+MeshQuality=2
+ScreenPercentage=100
+SteamDeckScreenPercentage=80
+SteamDeckEffectsQuality=1
+SteamDeckShadowQuality=1
+SteamDeckMeshQuality=2
+SteamDeckTextureQuality=2
 
 [ScalabilityGroups]
 sg.ResolutionQuality=100.000000
@@ -120,8 +127,17 @@ PROFILES = {
             "PostProcessQuality": 0, "TextureQuality": 1, "EffectsQuality": 0,
             "FoliageQuality": 0, "ShadingQuality": 0,
         },
+        "game_settings": {
+            "MeshQuality": 0, "ScreenPercentage": 50,
+            "SteamDeckScreenPercentage": 50, "SteamDeckEffectsQuality": 0,
+            "SteamDeckShadowQuality": 0, "SteamDeckMeshQuality": 0,
+            "SteamDeckTextureQuality": 0,
+        },
         "system": {
             "r.ScreenPercentage": 50,
+            "r.SSS.Scale": 0,
+            "r.SSS.Quality": 0,
+            "r.SSS.SampleSet": 0,
             "r.Streaming.PoolSize": 512,
             "r.Streaming.FullyLoadUsedTextures": 0,
             "r.Streaming.MipBias": 1,
@@ -146,6 +162,12 @@ PROFILES = {
             "ViewDistanceQuality": 1, "AntiAliasingQuality": 1, "ShadowQuality": 1,
             "PostProcessQuality": 1, "TextureQuality": 2, "EffectsQuality": 1,
             "FoliageQuality": 1, "ShadingQuality": 1,
+        },
+        "game_settings": {
+            "MeshQuality": 1, "ScreenPercentage": 66,
+            "SteamDeckScreenPercentage": 60, "SteamDeckEffectsQuality": 1,
+            "SteamDeckShadowQuality": 0, "SteamDeckMeshQuality": 1,
+            "SteamDeckTextureQuality": 1,
         },
         "system": {
             "r.ScreenPercentage": 66,
@@ -172,6 +194,12 @@ PROFILES = {
             "ViewDistanceQuality": 2, "AntiAliasingQuality": 2, "ShadowQuality": 1,
             "PostProcessQuality": 2, "TextureQuality": 2, "EffectsQuality": 1,
             "FoliageQuality": 1, "ShadingQuality": 1,
+        },
+        "game_settings": {
+            "MeshQuality": 2, "ScreenPercentage": 100,
+            "SteamDeckScreenPercentage": 80, "SteamDeckEffectsQuality": 1,
+            "SteamDeckShadowQuality": 1, "SteamDeckMeshQuality": 2,
+            "SteamDeckTextureQuality": 2,
         },
         "system": {},
     },
@@ -326,6 +354,8 @@ def render_configs(profile_key: str) -> tuple[str, str]:
     gus = set_kv(gus, "sg.ResolutionQuality", f"{p['resolution_quality']}.000000")
     for k, v in p["scalability"].items():
         gus = set_kv(gus, f"sg.{k}", v)
+    for k, v in p.get("game_settings", {}).items():
+        gus = set_kv(gus, k, v)
     return engine, gus
 
 
